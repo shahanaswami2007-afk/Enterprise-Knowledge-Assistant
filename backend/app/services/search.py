@@ -1,7 +1,22 @@
-from sklearn.metrics.pairwise import cosine_similarity
+import math
 
 from app.services.embedding import generate_embedding
 from app.database.connection import documents_collection
+
+
+def cosine_similarity(vector_a, vector_b):
+
+    dot_product = sum(
+        a * b for a, b in zip(vector_a, vector_b)
+    )
+
+    magnitude_a = math.sqrt(sum(a * a for a in vector_a))
+    magnitude_b = math.sqrt(sum(b * b for b in vector_b))
+
+    if magnitude_a == 0 or magnitude_b == 0:
+        return 0.0
+
+    return dot_product / (magnitude_a * magnitude_b)
 
 
 def search_similar_chunks(query, top_k=3):
@@ -28,9 +43,9 @@ def search_similar_chunks(query, top_k=3):
                 continue
 
             score = cosine_similarity(
-                [query_embedding],
-                [embedding]
-            )[0][0]
+                query_embedding,
+                embedding
+            )
 
             results.append({
                 "filename": document["filename"],

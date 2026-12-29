@@ -1,10 +1,18 @@
-from sentence_transformers import SentenceTransformer
+import os
+from dotenv import load_dotenv
+from google import genai
 
-# Load the embedding model
-model = SentenceTransformer("all-MiniLM-L6-v2")
+load_dotenv()
+
+client = genai.Client(
+    api_key=os.getenv("GEMINI_API_KEY")
+)
 
 
 def generate_embedding(text):
-    embedding = model.encode(text)
+    response = client.models.embed_content(
+        model="gemini-embedding-001",
+        contents=text
+    )
 
-    return embedding.tolist()
+    return response.embeddings[0].values
