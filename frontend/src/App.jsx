@@ -1,6 +1,8 @@
 import { useState, useEffect } from "react";
 import "./App.css";
 
+const API_URL = "https://enterprise-knowledge-assistant-1-nou8.onrender.com";
+
 function App() {
   const [activePage, setActivePage] = useState("Dashboard");
 
@@ -18,7 +20,7 @@ function App() {
   const loadHistory = async () => {
     try {
       const response = await fetch(
-        "http://127.0.0.1:8000/api/chat/history"
+        `${API_URL}/api/chat/history`
       );
 
       if (!response.ok) throw new Error("History loading failed");
@@ -48,7 +50,7 @@ function App() {
   const loadDocuments = async () => {
     try {
       const response = await fetch(
-        "http://127.0.0.1:8000/api/documents/list"
+        `${API_URL}/api/documents/list`
       );
 
       if (!response.ok) throw new Error("Document loading failed");
@@ -82,7 +84,7 @@ function App() {
 
     try {
       const response = await fetch(
-        "http://127.0.0.1:8000/api/documents/upload",
+        `${API_URL}/api/documents/upload`,
         {
           method: "POST",
           body: formData
@@ -130,7 +132,7 @@ function App() {
 
     try {
       const response = await fetch(
-        "http://127.0.0.1:8000/api/chat/ask",
+        `${API_URL}/api/chat/ask`,
         {
           method: "POST",
           headers: {
